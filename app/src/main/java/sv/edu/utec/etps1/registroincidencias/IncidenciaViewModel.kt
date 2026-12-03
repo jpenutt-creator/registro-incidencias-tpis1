@@ -1,11 +1,20 @@
 package sv.edu.utec.etps1.registroincidencias
 
+import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 
-class IncidenciaViewModel : ViewModel() {
+class IncidenciaViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val dao = AppDatabase
+        .obtenerBase(application)
+        .incidenciaDao()
+
+    val incidencias = dao.listar()
 
     var titulo by mutableStateOf("")
         private set
@@ -19,5 +28,19 @@ class IncidenciaViewModel : ViewModel() {
 
     fun seleccionarPrioridad() {
         prioridad = "Alta"
+    }
+
+    fun guardarIncidencia(descripcion: String) {
+        if (titulo.isBlank()) return
+
+        viewModelScope.launch {
+            dao.insertar(
+                Incidencia(
+                    titulo = titulo,
+                    descripcion = descripcion,
+                    prioridad = prioridad
+                )
+            )
+        }
     }
 }
