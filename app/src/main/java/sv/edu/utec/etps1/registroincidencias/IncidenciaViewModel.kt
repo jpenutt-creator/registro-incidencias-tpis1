@@ -22,8 +22,15 @@ class IncidenciaViewModel(application: Application) : AndroidViewModel(applicati
     var prioridad by mutableStateOf("Sin prioridad")
         private set
 
+    var errorTitulo by mutableStateOf("")
+        private set
+
     fun actualizarTitulo(valor: String) {
         titulo = valor
+
+        if (valor.isNotBlank()) {
+            errorTitulo = ""
+        }
     }
 
     fun seleccionarPrioridad() {
@@ -31,7 +38,13 @@ class IncidenciaViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun guardarIncidencia(descripcion: String) {
-        if (titulo.isBlank()) return
+
+        if (titulo.isBlank()) {
+            errorTitulo = "El título es obligatorio"
+            return
+        }
+
+        errorTitulo = ""
 
         viewModelScope.launch {
             dao.insertar(

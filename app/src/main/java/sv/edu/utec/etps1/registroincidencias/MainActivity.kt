@@ -188,6 +188,12 @@ fun RegistroIncidenciasApp(
                 Text("Título de la incidencia")
             },
             modifier = Modifier.fillMaxWidth(),
+            isError = vm.errorTitulo.isNotEmpty(),
+            supportingText = {
+                if (vm.errorTitulo.isNotEmpty()) {
+                    Text(vm.errorTitulo)
+                }
+            },
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
                 imeAction = ImeAction.Next
@@ -282,7 +288,7 @@ fun RegistroIncidenciasApp(
         Spacer(modifier = Modifier.height(24.dp))
 
 
-        // GUARDAR EN ROOM
+
         Button(
             onClick = {
                 vm.guardarIncidencia(descripcion.value)
