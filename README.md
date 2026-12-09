@@ -1,104 +1,244 @@
-# RegistroIncidencias
+# \# RegistroIncidencias
 
-Aplicación Android desarrollada como parte de la asignatura Técnicas de Producción Industrial de Software I.
+# 
 
-## Propósito
+# Aplicación Android desarrollada como parte de la asignatura Técnicas de Producción Industrial de Software I de la Universidad Tecnológica de El Salvador.
 
-La aplicación permite registrar incidencias relacionadas con equipos, infraestructura o servicios.
+# 
 
-## Herramientas utilizadas
+# \## Propósito
 
-* Android Studio
-* Kotlin
-* Jetpack Compose
-* Git
-* GitHub
+# 
 
-## Estado actual
+# La aplicación permite registrar incidencias relacionadas con equipos, infraestructura o servicios, almacenando información como título, descripción y prioridad.
 
-Actualmente la aplicación cuenta con una pantalla inicial para el registro de incidencias.
+# 
 
-Incluye:
+# \## Funcionalidades
 
-* Título de la aplicación.
-* Campos para ingresar información.
-* Botón principal para crear un reporte.
-* Área de estado inicial.
+# 
 
-Aún falta implementar el funcionamiento completo del registro y almacenamiento de incidencias.
+# \- Registro del título de una incidencia.
 
-## Segunda fase
+# \- Registro de una descripción breve.
 
-La aplicación RegistroIncidencias ahora permite:
+# \- Selección de prioridad alta.
 
-* Ingresar el título de una incidencia.
-* Ingresar una descripción breve.
-* Mantener los datos introducidos mediante estado.
-* Presionar el botón "Crear reporte".
-* Mostrar una retroalimentación visible con el título ingresado.
+# \- Validación de título obligatorio.
 
-Se utilizaron remember y mutableStateOf para manejar el estado básico de la interfaz.
+# \- Retroalimentación visible al usuario.
 
-Aún falta implementar el almacenamiento permanente de los reportes.
+# \- Lectura del acelerómetro del dispositivo.
 
-## Cómo abrir el proyecto
+# \- Visualización de valores X, Y y Z.
 
-1. Clonar o descargar el repositorio.
-2. Abrir Android Studio.
-3. Seleccionar **Open**.
-4. Elegir la carpeta del proyecto.
-5. Esperar a que Gradle termine la sincronización.
-6. Ejecutar la aplicación en un emulador o dispositivo Android.
+# \- Interpretación del movimiento del dispositivo.
 
-## Avance Semana 10
+# \- Manejo de estado mediante ViewModel.
 
-Se mejoró la aplicación RegistroIncidencias incorporando:
+# \- Persistencia local mediante Room sobre SQLite.
 
-* Configuración de teclado contextual en el campo de título.
-* Uso de KeyboardCapitalization.Sentences.
-* Uso de ImeAction.Next.
-* Interacción táctil mediante una tarjeta clicable para seleccionar prioridad alta.
-* Retroalimentación visible de la prioridad seleccionada.
-* Ejecución comprobada en emulador.
+# \- Consulta de incidencias guardadas.
 
-## Autor
+# \- Conservación de registros después de cerrar y volver a abrir la aplicación.
 
-Josué Penutt  
-Universidad Tecnológica de El Salvador  
-Técnicas de Producción Industrial de Software I
+# \- Registro del ciclo de vida de MainActivity mediante Logcat.
 
-## Avance Semana 11
+# 
 
-Se integró una primera lectura de sensores en la aplicación RegistroIncidencias.
+# \## Tecnologías utilizadas
 
-* Sensor utilizado: acelerómetro.
-* Se muestran las lecturas de los ejes X, Y y Z.
-* Se utilizó SensorManager y SensorEventListener.
-* El listener se controla mediante DisposableEffect.
-* Si el acelerómetro no está disponible, la aplicación muestra un mensaje informativo.
-* La lectura fue probada en el emulador modificando la posición del dispositivo y verificando que los valores X, Y y Z cambian.
+# 
 
+# \- Android Studio
 
+# \- Kotlin
 
-\## Avance Semana 12
+# \- Jetpack Compose
 
+# \- ViewModel
 
+# \- Room
 
-Se agregó una interpretación de las lecturas del acelerómetro dentro de RegistroIncidencias.
+# \- SQLite
 
+# \- SensorManager
 
+# \- Git
 
-\- Sensor utilizado: acelerómetro.
+# \- GitHub
 
-\- Se muestran valores X, Y y Z.
+# 
 
-\- La aplicación interpreta el movimiento del dispositivo.
+# \## Arquitectura básica
 
-\- Puede mostrar "Dispositivo estable" o "Movimiento detectado".
+# 
 
-\- Se utiliza DisposableEffect para controlar el sensor.
+# La aplicación utiliza el siguiente flujo:
 
-\- El listener se libera mediante unregisterListener.
+# 
 
-\- Las pruebas se realizaron con los sensores virtuales del emulador de Android Studio.
+# UI → ViewModel → DAO → Room/SQLite → ViewModel → UI
+
+# 
+
+# La interfaz captura los datos del usuario, el ViewModel administra el estado y la lógica, el DAO realiza las operaciones de acceso y Room almacena la información localmente.
+
+# 
+
+# \## Persistencia
+
+# 
+
+# Las incidencias se guardan localmente mediante Room sobre SQLite.
+
+# 
+
+# Cada incidencia almacena:
+
+# 
+
+# \- ID
+
+# \- Título
+
+# \- Descripción
+
+# \- Prioridad
+
+# 
+
+# Los registros permanecen disponibles después de detener y volver a abrir la aplicación.
+
+# 
+
+# \## Validación
+
+# 
+
+# El campo Título es obligatorio.
+
+# 
+
+# Si el usuario intenta guardar una incidencia sin ingresar un título, la aplicación muestra el mensaje:
+
+# 
+
+# "El título es obligatorio"
+
+# 
+
+# y evita guardar un registro incompleto.
+
+# 
+
+# \## Sensor
+
+# 
+
+# La aplicación utiliza el acelerómetro para mostrar los valores de los ejes X, Y y Z.
+
+# 
+
+# También interpreta las lecturas y puede indicar:
+
+# 
+
+# \- Dispositivo estable
+
+# \- Movimiento detectado
+
+# 
+
+# El sensor se administra mediante SensorManager y SensorEventListener, y el listener se libera utilizando DisposableEffect.
+
+# 
+
+# \## Ciclo de vida
+
+# 
+
+# MainActivity registra los principales callbacks del ciclo de vida mediante Logcat:
+
+# 
+
+# \- onCreate
+
+# \- onStart
+
+# \- onResume
+
+# \- onPause
+
+# \- onStop
+
+# \- onDestroy
+
+# 
+
+# Esto permite observar el comportamiento de la aplicación durante apertura, salida, regreso y recreación de la Activity.
+
+# 
+
+# \## Cómo ejecutar el proyecto
+
+# 
+
+# 1\. Clonar o descargar el repositorio.
+
+# 2\. Abrir Android Studio.
+
+# 3\. Seleccionar Open.
+
+# 4\. Elegir la carpeta del proyecto.
+
+# 5\. Esperar a que Gradle termine la sincronización.
+
+# 6\. Seleccionar un emulador o dispositivo Android.
+
+# 7\. Ejecutar la aplicación con Run.
+
+# 8\. Registrar una incidencia y presionar "Guardar incidencia".
+
+# 9\. Detener y volver a abrir la aplicación para comprobar la persistencia.
+
+# 
+
+# \## Proyecto final
+
+# 
+
+# Este proyecto integra los contenidos desarrollados durante el ciclo:
+
+# 
+
+# \- Interfaces con Jetpack Compose.
+
+# \- Manejo de estado.
+
+# \- Teclado e interacción táctil.
+
+# \- Sensores.
+
+# \- Ciclo de vida de Activity.
+
+# \- remember y rememberSaveable.
+
+# \- ViewModel.
+
+# \- Persistencia con Room y SQLite.
+
+# \- Git y GitHub.
+
+# 
+
+# \## Autor
+
+# 
+
+# Josué Penutt  
+
+# Universidad Tecnológica de El Salvador  
+
+# Técnicas de Producción Industrial de Software I
 
